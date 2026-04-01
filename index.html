@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+
+      <div class="header-left">
+        <a href="#" class="logo">Store</a>
+        <nav>
+          <ul class="nav-list">
+            <li><a href="#categories" class="nav-btn">Каталог</a></li>
+            <li><a href="#" class="nav-btn">Доставка</a></li>
+            <li><a href="#" class="nav-btn">Про нас</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <form class="search-form">
+          <input type="search" placeholder="Пошук товарів..." class="search-input" />
+          <button type="submit" class="search-btn">🔍</button>
+        </form>
+        <a href="#" class="profile-btn" aria-label="Профіль">👤</a>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="hero-content">
+        <p class="hero-label">Новинки сезону</p>
+        <h1 class="hero-title">Найкращі товари за найкращими цінами</h1>
+        <p class="hero-sub">Смартфони, одяг, аксесуари — доставка по всій Україні</p>
+        <a href="#products" class="btn btn-hero">Переглянути товари →</a>
+      </div>
+    </section>
+
+    <section class="categories" id="categories">
+      <div class="container">
+        <h2 class="section-title">Популярні категорії</h2>
+        <ul class="categories-grid">
+          <li class="category-card">
+            <a href="#">
+              <div class="cat-img">👕</div>
+              <span>Одяг</span>
+            </a>
+          </li>
+          <li class="category-card">
+            <a href="#">
+              <div class="cat-img">💻</div>
+              <span>Електроніка</span>
+            </a>
+          </li>
+          <li class="category-card">
+            <a href="#">
+              <div class="cat-img">⚽</div>
+              <span>Спорт</span>
+            </a>
+          </li>
+          <li class="category-card">
+            <a href="#">
+              <div class="cat-img">🪴</div>
+              <span>Дім та сад</span>
+            </a>
+          </li>
+          <li class="category-card">
+            <a href="#">
+              <div class="cat-img">📚</div>
+              <span>Книги</span>
+            </a>
+          </li>
+          <li class="category-card">
+            <a href="#">
+              <div class="cat-img">🧸</div>
+              <span>Іграшки</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="products" id="products">
+      <div class="container">
+        <h2 class="section-title">Рекомендовані товари</h2>
+        <ul class="products-grid">
+
+          <li class="product-card">
+            <a href="#" class="product-img-wrap">
+              <div class="product-img">📱</div>
+            </a>
+            <div class="product-info">
+              <h3 class="product-name">Смартфон Galaxy A55</h3>
+              <p class="product-price">12 999 ₴</p>
+              <a href="#" class="btn btn-card">До кошика</a>
+            </div>
+          </li>
+
+          <li class="product-card">
+            <a href="#" class="product-img-wrap">
+              <div class="product-img">💻</div>
+            </a>
+            <div class="product-info">
+              <h3 class="product-name">Ноутбук Acer Swift</h3>
+              <p class="product-price">28 500 ₴</p>
+              <a href="#" class="btn btn-card">До кошика</a>
+            </div>
+          </li>
+
+          <li class="product-card">
+            <a href="#" class="product-img-wrap">
+              <div class="product-img">👕</div>
+            </a>
+            <div class="product-info">
+              <h3 class="product-name">Футболка чорна</h3>
+              <p class="product-price">599 ₴</p>
+              <a href="#" class="btn btn-card">До кошика</a>
+            </div>
+          </li>
+
+          <li class="product-card">
+            <a href="#" class="product-img-wrap">
+              <div class="product-img">🧸</div>
+            </a>
+            <div class="product-info">
+              <h3 class="product-name">Іграшка 'Ведмедик'</h3>
+              <p class="product-price">850 ₴</p>
+              <a href="#" class="btn btn-card">До кошика</a>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a href="#" class="logo footer-logo">Store</a>
+      <nav>
+        <ul class="footer-links">
+          <li><a href="#">Про нас</a></li>
+          <li><a href="#">Доставка</a></li>
+          <li><a href="#">Повернення</a></li>
+          <li><a href="#">Контакти</a></li>
+          <li><a href="#">Партнерам</a></li>
+        </ul>
+      </nav>
+      <div class="social-links">
+        <a href="#" class="social-btn">f</a>
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">✈</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
