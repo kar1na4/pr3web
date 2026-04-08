@@ -9,7 +9,6 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-
   <header>
     <div class="container header-inner">
 
@@ -19,21 +18,31 @@
           <ul class="nav-list">
             <li><a href="#categories" class="nav-btn">Каталог</a></li>
             <li><a href="#" class="nav-btn">Доставка</a></li>
-            <li><a href="#" class="nav-btn">Про нас</a></li>
+            <li><a href="#contact" class="nav-btn">Контакти</a></li>
           </ul>
         </nav>
       </div>
 
       <div class="header-right">
-        <form class="search-form">
-          <input type="search" placeholder="Пошук товарів..." class="search-input" />
+        <form class="search-form" id="searchForm">
+          <input type="search" placeholder="Пошук товарів..." class="search-input" id="searchInput" />
           <button type="submit" class="search-btn">🔍</button>
         </form>
         <a href="#" class="profile-btn" aria-label="Профіль">👤</a>
+        <a href="#" class="cart-btn" id="cartBtn" aria-label="Кошик">
+          🛒 <span class="cart-count" id="cartCount">0</span>
+        </a>
       </div>
 
     </div>
   </header>
+
+  <div class="search-banner" id="searchBanner" hidden>
+    <div class="container">
+      <span id="searchBannerText"></span>
+      <button class="search-clear-btn" id="searchClearBtn">✕ Очистити</button>
+    </div>
+  </div>
 
   <main>
 
@@ -51,37 +60,37 @@
         <h2 class="section-title">Популярні категорії</h2>
         <ul class="categories-grid">
           <li class="category-card">
-            <a href="#">
+            <a href="#" data-category="Одяг">
               <div class="cat-img">👕</div>
               <span>Одяг</span>
             </a>
           </li>
           <li class="category-card">
-            <a href="#">
+            <a href="#" data-category="Електроніка">
               <div class="cat-img">💻</div>
               <span>Електроніка</span>
             </a>
           </li>
           <li class="category-card">
-            <a href="#">
+            <a href="#" data-category="Спорт">
               <div class="cat-img">⚽</div>
               <span>Спорт</span>
             </a>
           </li>
           <li class="category-card">
-            <a href="#">
+            <a href="#" data-category="Дім та сад">
               <div class="cat-img">🪴</div>
               <span>Дім та сад</span>
             </a>
           </li>
           <li class="category-card">
-            <a href="#">
+            <a href="#" data-category="Книги">
               <div class="cat-img">📚</div>
               <span>Книги</span>
             </a>
           </li>
           <li class="category-card">
-            <a href="#">
+            <a href="#" data-category="Іграшки">
               <div class="cat-img">🧸</div>
               <span>Іграшки</span>
             </a>
@@ -93,53 +102,113 @@
     <section class="products" id="products">
       <div class="container">
         <h2 class="section-title">Рекомендовані товари</h2>
-        <ul class="products-grid">
+        <ul class="products-grid" id="productsGrid">
 
-          <li class="product-card">
+          <li class="product-card" data-category="Електроніка">
             <a href="#" class="product-img-wrap">
               <div class="product-img">📱</div>
             </a>
             <div class="product-info">
               <h3 class="product-name">Смартфон Galaxy A55</h3>
               <p class="product-price">12 999 ₴</p>
-              <a href="#" class="btn btn-card">До кошика</a>
+              <button class="btn btn-card add-to-cart-btn" data-name="Смартфон Galaxy A55" data-price="12999">До кошика</button>
             </div>
           </li>
 
-          <li class="product-card">
+          <li class="product-card" data-category="Електроніка">
             <a href="#" class="product-img-wrap">
               <div class="product-img">💻</div>
             </a>
             <div class="product-info">
               <h3 class="product-name">Ноутбук Acer Swift</h3>
               <p class="product-price">28 500 ₴</p>
-              <a href="#" class="btn btn-card">До кошика</a>
+              <button class="btn btn-card add-to-cart-btn" data-name="Ноутбук Acer Swift" data-price="28500">До кошика</button>
             </div>
           </li>
 
-          <li class="product-card">
+          <li class="product-card" data-category="Одяг">
             <a href="#" class="product-img-wrap">
               <div class="product-img">👕</div>
             </a>
             <div class="product-info">
               <h3 class="product-name">Футболка чорна</h3>
               <p class="product-price">599 ₴</p>
-              <a href="#" class="btn btn-card">До кошика</a>
+              <button class="btn btn-card add-to-cart-btn" data-name="Футболка чорна" data-price="599">До кошика</button>
             </div>
           </li>
 
-          <li class="product-card">
+          <li class="product-card" data-category="Іграшки">
             <a href="#" class="product-img-wrap">
               <div class="product-img">🧸</div>
             </a>
             <div class="product-info">
               <h3 class="product-name">Іграшка 'Ведмедик'</h3>
               <p class="product-price">850 ₴</p>
-              <a href="#" class="btn btn-card">До кошика</a>
+              <button class="btn btn-card add-to-cart-btn" data-name="Іграшка 'Ведмедик'" data-price="850">До кошика</button>
             </div>
           </li>
 
         </ul>
+
+        <div class="toast" id="cartToast" hidden></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2 class="section-title">Зв'язатися з нами</h2>
+        <div class="contact-wrap">
+          <form class="contact-form" id="contactForm" novalidate>
+
+            <div class="form-group">
+              <label for="nameInput" class="form-label">Ім'я <span class="req">*</span></label>
+              <input
+                type="text"
+                id="nameInput"
+                class="form-input"
+                placeholder="Введіть ваше ім'я"
+                autocomplete="name"
+              />
+              <span class="form-error" id="nameError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="emailInput" class="form-label">Email <span class="req">*</span></label>
+              <input
+                type="email"
+                id="emailInput"
+                class="form-input"
+                placeholder="example@email.com"
+                autocomplete="email"
+              />
+              <span class="form-error" id="emailError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="messageInput" class="form-label">Повідомлення <span class="req">*</span></label>
+              <textarea
+                id="messageInput"
+                class="form-input form-textarea"
+                placeholder="Ваше повідомлення..."
+                rows="4"
+              ></textarea>
+              <span class="form-hint" id="charCount">0 / 500 символів</span>
+              <span class="form-error" id="messageError"></span>
+            </div>
+
+            <button type="submit" class="btn btn-submit" id="submitBtn">
+              Надіслати повідомлення
+            </button>
+
+          </form>
+
+          <div class="form-success" id="formSuccess" hidden>
+            <div class="success-icon">✓</div>
+            <h3 class="success-title">Дякуємо!</h3>
+            <p class="success-text">Ваше повідомлення успішно надіслано. Ми зв'яжемося з вами найближчим часом.</p>
+            <button class="btn btn-hero" id="resetFormBtn">Надіслати ще одне</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -153,7 +222,7 @@
           <li><a href="#">Про нас</a></li>
           <li><a href="#">Доставка</a></li>
           <li><a href="#">Повернення</a></li>
-          <li><a href="#">Контакти</a></li>
+          <li><a href="#contact">Контакти</a></li>
           <li><a href="#">Партнерам</a></li>
         </ul>
       </nav>
@@ -164,6 +233,8 @@
       </div>
     </div>
   </footer>
+
+      <script src="app.js"></script>
 
 </body>
 </html>
